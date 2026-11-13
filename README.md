@@ -3,7 +3,7 @@
 
 # 外婆爱游戏
 
-这是一款连连看游戏，以微信小游戏的形式发布。它是我的个人项目，2026 年 7 月到 8 月期间，我指挥 Claude Code 把它做了出来。
+这是一款连连看游戏，以微信小游戏的形式发布。它是我的个人项目，2026 年 7 月到 8 月期间，我指挥 Claude Code 把它做了出来，主要用的模型先是 Claude Opus 4.8，后来是 Claude Opus 5。
 
 这款游戏最初是我为外婆做的，名字就是这么来的。她原来玩的那款连连看广告很多，很容易误点。国内平台上的这类游戏都塞满了广告，随手一点就可能开始下载，甚至付费。我做这个版本就是为了解决这个问题，所以游戏里完全没有广告。到 2026 年 8 月，它已经在微信上线，任何人都可以玩。
 
@@ -63,7 +63,7 @@
 
 # 外婆爱游戏 (Granny Loves Games)
 
-A lianliankan (连连看) tile matching game, released as a WeChat Mini Game. It is a personal project that I built between July and August 2026 by directing Claude Code.
+A lianliankan (连连看) tile matching game, released as a WeChat Mini Game. It is a personal project that I built between July and August 2026 by directing Claude Code, mainly with Claude Opus 4.8 and later Claude Opus 5.
 
 I first made it for my grandmother, which is where the name comes from. The lianliankan app she played was full of ads that were easy to tap by mistake. Games like this on Chinese platforms are packed with ads, and one careless tap can start a download or even a payment. I made this version to fix that, so it has no ads at all. By August 2026, it was live on WeChat for anyone to play.
 
