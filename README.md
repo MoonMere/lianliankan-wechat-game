@@ -1,119 +1,113 @@
 <details name="lang">
-<summary><kbd>中文</kbd></summary>
+<summary><kbd>English</kbd></summary>
 
-# 外婆爱游戏
+# Granny Loves Games (外婆爱游戏)
 
-这是一款连连看游戏，以微信小游戏的形式发布。它是我的个人项目，2026 年 7 月到 8 月期间，我指挥 Claude Code 把它做了出来，主要用的模型先是 Claude Opus 4.8，后来是 Claude Opus 5。
-
-这款游戏最初是我为外婆做的，名字就是这么来的。她原来玩的那款连连看广告很多，很容易误点。国内平台上的这类游戏都塞满了广告，随手一点就可能开始下载，甚至付费。我做这个版本就是为了解决这个问题，所以游戏里完全没有广告。到 2026 年 8 月，它已经在微信上线，任何人都可以玩。
+A WeChat mini game in a retro print style that recreates the classic animal tile matching game, with nothing to pay for.
 
 <table>
   <tr>
-    <td><img src="images/01_board.png" width="200" alt="由动物方块组成的棋盘，其中一个方块被选中了"></td>
-    <td><img src="images/02_pause_menu.png" width="200" alt="暂停菜单"></td>
-    <td><img src="images/03_auto_reshuffle.png" width="200" alt="一条横幅，提示没有能连的了，棋盘会重新排列"></td>
-    <td><img src="images/04_time_up.png" width="200" alt="时间到的界面，上面有一个再试一次的按钮"></td>
+    <td align="center"><img src="images/01_board.png" width="175" alt="Active game board of Granny Loves Games"></td>
+    <td align="center"><img src="images/03_auto_reshuffle.png" width="175" alt="Prompt shown when no valid pairs remain"></td>
+    <td align="center"><img src="images/04_time_up.png" width="175" alt="Time up screen with play again button"></td>
+    <td align="center"><img src="images/05_loading_screen.png" width="175" alt="WeChat mini game loading screen with 8+ age rating"></td>
   </tr>
   <tr>
-    <td align="center">游戏进行中的棋盘</td>
-    <td align="center">暂停菜单</td>
-    <td align="center">没有能连的了，游戏会自动重新排</td>
-    <td align="center">时间到</td>
+    <td align="center">An active board of animal tiles with one tile selected at the top left, a pause button and timer bar at the top, and 提示 (Hint) and 重新排一下 (Reshuffle) at the bottom.</td>
+    <td align="center">When no matching pairs remain, the banner above the board reads 没有能连的了，帮你重新排一下 (No moves left, reshuffling for you).</td>
+    <td align="center">When time runs out, the board dims and shows 不要紧，重新来 (No worries, try again) above a 重来 (Play Again) button.</td>
+    <td align="center">The loading screen in WeChat, showing 外婆爱游戏 in the middle with the WeChat mini game label and 8+ age rating below.</td>
   </tr>
 </table>
 
-## 玩法
+- **A tile matching game with no ads, made for my grandmother**, live since August 2026. Search 外婆爱游戏 in WeChat to play
+- **Claude Code wrote all the code and automated tests**, 663 tests in total, all passing
+- **I handled testing on real phones and submission for release**, and also set the requirements and chose the visual style
 
-- 点击两个相同的动物即可消除。连接它们的线最多拐两个弯。
-- 在时间条走完之前清空棋盘。每个新棋盘的限时会根据你玩得快慢来调整。
-- “提示”和“重新排一下”免费，不限次数。没有能连的了，游戏也会替你重新排。
+## Classic rules my grandmother knows, with no ads and no level numbers
 
-游戏里没有广告，也没有需要付费购买的内容。游戏内的文字全部是中文。
+My grandmother has played tile matching games for over ten years, and the old game on her phone was full of ads that were easy to tap by mistake and that she could not close. I built this WeChat mini game on the classic rules she knows: tap two matching animals to clear them, the line joining them can turn at most twice, and the board must be cleared before the timer bar runs out, or the round is lost. The game has no ads and nothing to buy. 提示 (Hint) and 重新排一下 (Reshuffle) are free and unlimited, with no ads to watch for more time, and when no pairs can be matched, the board reshuffles itself. There are no level numbers either, because my grandmother does not care about having over a thousand levels.
 
-## 我是怎么用 AI 做出来的
+## I set the requirements, tested every build on my iPhone and handled the release, and Claude Code wrote the code
 
-所有代码都是 Claude Code 写的。游戏使用 TypeScript 和 Cocos Creator 3.8 游戏引擎。我负责决定游戏要做成什么样，过程中随时拍板，还负责测试和发布。
+- **Setting the requirements and choosing the style:** The requirements were mine: a tile matching game with no ads for my grandmother, the rules of her old game, and no level numbers. Putting 重新排一下 (Reshuffle) right next to 提示 (Hint), one tap away, was my idea. AI made mockups of the full screen in three styles, and I chose the current retro print style.
+- **Every build tested on my own iPhone before it passed:** I set the button sizes and positions, the pause button size and the thickness of the timer bar one by one, looking at screenshots from my phone.
+- **Bringing my grandmother's feedback back into the game:** After I sent her version 0.1.2 to try, she said the tiles were hard to see. I compared screenshots from her phone with screenshots of her old game one by one and found two causes: the colours were not bright enough, with too little contrast between light and dark, and the old game had clearer gaps between tiles and smaller rounded corners. AI made four options based on those two points, and I picked one from the images and adjusted it over two more rounds. After I sent her 0.1.3, she said the tiles were clear and the game felt good to play.
+- **Handling registration, filing and submission for release myself:** I registered in the WeChat console, completed the individual developer filing and submitted the game for release myself, while AI only looked things up and told me what to fill in. With the age rating set to 8+, the game passed review. After launch I opened the game myself, saw that 转发 (Forward) in WeChat's top right menu was greyed out, and asked AI to fix it, and version 0.1.6 turned forwarding on. I wrote the share card title 没有广告，不费流量，完全免费的连连看 (No ads, barely uses data, a completely free tile matching game) and chose the card image.
 
-- 一系列 AI 对话先写出详细的计划，并把工作拆成步骤，另一些对话再按这些步骤写出大部分代码。每次对话结束时都会留下一份交接说明，这样下一次对话就能从上次停下的地方接着做。
-- 重大决定由我自己做，技术细节和一部分设计上的选择交给 AI。外观方面，AI 先做出三种视觉风格的样稿，由我选定其中一种。我还让“重新排一下”挪到“提示”旁边，点一下就能用。
-- 外观改了好几轮才对。选定的风格做出来三版，在我的手机上三次都没通过检查。第三版底部两个按钮明显偏右，可 AI 之前汇报说已经改好了。于是我专门试了试，看一个全新的 AI 对话能不能找出截图和样稿之间的不同。从那以后，检查画面分两步：先让一个全新的对话列出它看到的所有不同，再把每一处都量出来。
-- 我定了一条规矩：检查和测试比代码本身更重要。AI 为游戏逻辑写了自动化测试，我在自己的手机上测试构建出来的版本。微信的注册和审核也由我自己办理。
-- 上线以后，我发现这个游戏在微信里没法转发给朋友。我想让所有人都能玩、都能转给朋友，所以 0.1.6 版开启了转发，转发卡片的标题“没有广告，不费流量，完全免费的连连看”是我写的。
+Claude Code wrote all the code and 663 automated tests in TypeScript with the Cocos Creator 3.8 game engine, and all of them passed when run again on 5 December 2026. After every code change, the full test suite runs and then 500 games are simulated in a row, and the results must match the previous run exactly before the change counts as leaving the difficulty untouched.
 
-## 在微信上
+## AI could not see the buttons were off centre, so I ran an experiment
 
-想玩的话，在微信里搜“外婆爱游戏”。
+On 22 July 2026, three builds made from the chosen mockup all failed my check on my iPhone, although AI had reported that those positions already matched the mockup. On the third build, after I pointed to the two bottom buttons and the pause button at the top left, AI measured them and within minutes found that the two bottom buttons, as a group, sat 34 points too far to the right (81.7 of space to the left of 提示 (Hint), and only 13.3 to the right of 重新排一下 (Reshuffle)).
 
-<img src="images/05_loading_screen.png" width="240" alt="微信的加载画面，显示着游戏名称“外婆爱游戏”">
+To test whether AI can see a shift in position by eye, I designed an experiment: open a fresh conversation with no project files, give it only the mockup and the screenshot, and ask it to find the differences. I ran it once myself. The fresh conversation spotted differences in size and line thickness, and missed the shift of the button group. A conversation rechecking this for me then had three fresh agents run the same test with no hints at all, and none of the four runs caught the shift. After this, positions and sizes on screen were trusted only when a program had measured them, and visual checks became two fixed steps: first a fresh conversation with no project background only lists the differences it sees, then a program measures each item it reports as numbers.
 
-## 关于这个仓库
+## The name leaves out 连连看 (tile matching) so an individual developer could pass review
 
-这个仓库只存放这份说明和一些截图。四张游戏截图是 2026 年 7 月从微信开发者工具的模拟器里截取的。加载画面是在手机上截取的。
+The name Granny Loves Games (外婆爱游戏) was chosen to pass WeChat review. If a game's name contains a generic game word such as 连连看 (tile matching), WeChat asks for a publishing licence, a trademark or screenshots of a version already released. An individual developer has none of the three, so the game got a name without a category word, and it passed review.
 
-## 致谢
+## Acknowledgements
 
-- 动物图标：[Noto Color Emoji](https://github.com/googlefonts/noto-emoji)，Google 出品，Apache License 2.0
-- 字体：Noto Serif SC，SIL Open Font License
-- 音效：[Kenney](https://kenney.nl)，CC0
+- Animal icons: Google [Noto Color Emoji](https://github.com/googlefonts/noto-emoji), Apache License 2.0
+- Font: Noto Serif SC, SIL Open Font License
+- Sound effects: [Kenney](https://kenney.nl), CC0
 
 </details>
 
 <details name="lang" open>
-<summary><kbd>English</kbd></summary>
+<summary><kbd>中文</kbd></summary>
 
-# 外婆爱游戏 (Granny Loves Games)
+# 外婆爱游戏
 
-A lianliankan (连连看) tile matching game, released as a WeChat Mini Game. It is a personal project that I built between July and August 2026 by directing Claude Code, mainly with Claude Opus 4.8 and later Claude Opus 5.
-
-I first made it for my grandmother, which is where the name comes from. The lianliankan app she played was full of ads that were easy to tap by mistake. Games like this on Chinese platforms are packed with ads, and one careless tap can start a download or even a payment. I made this version to fix that, so it has no ads at all. By August 2026, it was live on WeChat for anyone to play.
+一款复古印刷风格的微信小游戏，复刻经典的动物连连看玩法，没有任何付费内容。
 
 <table>
   <tr>
-    <td><img src="images/01_board.png" width="200" alt="A board of animal tiles with one tile selected"></td>
-    <td><img src="images/02_pause_menu.png" width="200" alt="The pause menu"></td>
-    <td><img src="images/03_auto_reshuffle.png" width="200" alt="A banner saying there are no moves left and the board will be reshuffled"></td>
-    <td><img src="images/04_time_up.png" width="200" alt="The time up screen with a button to try again"></td>
+    <td align="center"><img src="images/01_board.png" width="175" alt="外婆爱游戏对局棋盘"></td>
+    <td align="center"><img src="images/03_auto_reshuffle.png" width="175" alt="没有可连方块时的提示画面"></td>
+    <td align="center"><img src="images/04_time_up.png" width="175" alt="时间到后的重来提示"></td>
+    <td align="center"><img src="images/05_loading_screen.png" width="175" alt="微信小游戏加载画面"></td>
   </tr>
   <tr>
-    <td align="center">A board in play</td>
-    <td align="center">Pause menu</td>
-    <td align="center">No moves left, so the game reshuffles</td>
-    <td align="center">Time is up</td>
+    <td align="center">对局中的动物方块棋盘，左上角已选中一格，上方是暂停键和时间条，底部是「提示」和「重新排一下」。</td>
+    <td align="center">没有能连的方块时，棋盘上方提示「没有能连的了，帮你重新排一下」。</td>
+    <td align="center">时间到后棋盘变暗，上方显示「不要紧，重新来」，下方是「重来」按钮。</td>
+    <td align="center">微信里打开时的加载画面，中间是「外婆爱游戏」，底部是微信小游戏字样和 8+ 适龄提示。</td>
   </tr>
 </table>
 
-## How to play
+- **为外婆做的无广告连连看**，2026 年 8 月已上线，微信搜游戏名即可玩
+- **Claude Code 写了全部代码和自动测试**，自动测试共 663 条，全部通过
+- **我负责真机验收和提审上线**，也提需求、挑定画面风格
 
-- Tap two matching animals to clear them. The line joining them can turn at most twice.
-- Clear the board before the time bar runs out. The time limit for each new board adapts to how fast you play.
-- 提示 (Hint) and 重新排一下 (Reshuffle) are free and unlimited, and the game reshuffles for you when no moves are left.
+## 去掉广告和关卡号，照外婆熟悉的老规则做一款连连看
 
-The game has no ads and nothing to buy. All text in the game is in Chinese.
+外婆玩连连看十几年，手机里原来那款广告太多，很容易误点，她又不会关。我照她熟悉的老规则做了这款微信小游戏：点两个一样的动物就能消掉，连线最多拐两个弯，要在时间条走完前清空棋盘，时间到算输。游戏里没有广告，也没有要花钱买的东西。「提示」和「重新排一下」免费、不限次数，不用看广告续命，棋盘上没有能连的方块时还会自动重排。游戏也不设关卡号，外婆根本不在乎那一千多个关卡。
 
-## How I made it with AI
+## 我定需求、做真机验收、办完上线，Claude Code 写代码和测试
 
-Claude Code wrote all of the code. The game uses TypeScript and the Cocos Creator 3.8 game engine. My part was deciding what the game should be, making the calls along the way, testing it and releasing it.
+- **提需求，挑定画面风格**：做一款没有广告的连连看、玩法照外婆原来那款复刻、不设关卡号，这几样要求是我提的。把「重新排一下」放到「提示」旁边、点一下就能用，是我的主意。AI 先做了三种风格的整屏样稿，我选定了现在这种复古印刷风。
+- **每一版都在我自己的 iPhone 上验过才算过**：按钮大小和位置、暂停键尺寸、时间条粗细，都是我看着真机截图一项项定的。
+- **把外婆试玩的反馈带回来改**：0.1.2 发给外婆试玩后，她说格子看不清。我把她手机上的截图和她原来那款游戏的截图一张张对比，找出两个原因：颜色不够鲜、深浅对比不够，老游戏格子之间的缝更明显、圆角更小。AI 照这两点改出四种方案，我看图挑出一种，又调了两轮。0.1.3 发给她以后，外婆说格子清楚了，玩着挺好。
+- **自己办完注册、备案和提审上线**：微信后台的注册、个人主体备案和提审上线是我自己办的，AI 只查资料、告诉我怎么填。适龄提示设成 8+，通过了审核。上线后我自己点开游戏，发现微信右上角菜单里的「转发」是灰的，叫 AI 修好，0.1.6 打开了转发。转发卡片的标题「没有广告，不费流量，完全免费的连连看」是我写的，卡片上的图是我挑的。
 
-- A series of AI conversations wrote a detailed plan and broke the work into steps. Other conversations wrote most of the code from those steps. Each conversation ended with a handoff note, so the next one could carry on where it stopped.
-- I made the big decisions myself and left technical details and some design choices to the AI. For the look, the AI mocked up three visual styles and I picked one. I also asked for 重新排一下 (Reshuffle) to sit next to 提示 (Hint), so it takes one tap.
-- Getting the look right took several rounds. Three builds of the chosen style failed my checks on my phone. In the third, the two bottom buttons sat clearly right of centre, although the AI had reported them as fixed. I then tested whether a fresh AI conversation could spot the differences between a screenshot and the mockup. From then on, every visual check had two steps: a fresh conversation lists every difference it can see, and then each one is measured.
-- I set the rule that checks and tests count for more than the code itself. The AI wrote automated tests for the game logic, and I tested builds on my own phone. I also handled the WeChat registration and review myself.
-- After launch, I found the game couldn't be forwarded to friends in WeChat. I wanted anyone to be able to play it and pass it on, so version 0.1.6 turned sharing on, with a share card title I wrote: 没有广告，不费流量，完全免费的连连看 ('No ads, no data costs, completely free lianliankan').
+Claude Code 用 TypeScript 和 Cocos Creator 3.8 游戏引擎写了全部代码和 663 条自动测试，2026 年 12 月 5 日重跑，全部通过。每次改完代码，都要跑完全部测试，再连着模拟 500 盘，结果和改之前一字不差，才算没把难度碰坏。
 
-## On WeChat
+## AI 看不出按钮整组偏右，我做了个实验来测
 
-To play it, search for 外婆爱游戏 in WeChat.
+2026 年 7 月 22 日，照选定样稿做的三版画面，在我的 iPhone 上都没过，而 AI 之前汇报这些位置已经照样稿改对了。第三版我点名底部两个按钮和左上角的暂停键以后，AI 才去量，几分钟就量出底部两个按钮整组往右偏了 34 个点（「提示」左边留白 81.7，「重新排一下」右边只剩 13.3）。
 
-<img src="images/05_loading_screen.png" width="240" alt="The WeChat loading screen showing the game name 外婆爱游戏">
+为了测 AI 用眼睛能不能看出位置偏移，我设计了一个实验：开一个全新的、不给任何项目文件的对话，只给样稿和截图，让它自己找不同。我亲手做了一次，新对话看出了大小、粗细这类差别，没看出按钮整组偏右。后来替我复查的一场对话又开了三个全新的 Agent，一句提示都不给，各做了一遍，四次里没有一次看出偏右。这件事之后，画面上的位置和大小只认程序量出来的数，画面检查也固定分成两步：先请一个没有项目背景的新对话只做找不同，再把它报出来的每一条用程序量成数字。
 
-## About this repository
+## 名字里不带「连连看」，是为了过个人开发者的审核
 
-This repository only holds this description and some screenshots. The four game screenshots come from the WeChat developer tools simulator in July 2026. The loading screen was captured on a phone.
+「外婆爱游戏」这个名字是为了过审起的。名字里带「连连看」这种通用游戏词，微信会要求出示版号、商标或者已经上线的截图。个人开发者这三样都拿不出，所以起了一个不带品类词的名字，审核顺利通过。
 
-## Credits
+## 致谢
 
-- Animal icons: [Noto Color Emoji](https://github.com/googlefonts/noto-emoji) by Google, Apache License 2.0
-- Font: Noto Serif SC, SIL Open Font License
-- Sound effects: [Kenney](https://kenney.nl), CC0
+- 动物图标：Google [Noto Color Emoji](https://github.com/googlefonts/noto-emoji)，Apache License 2.0
+- 字体：Noto Serif SC，SIL Open Font License
+- 音效：[Kenney](https://kenney.nl)，CC0
 
 </details>
