@@ -41,7 +41,7 @@ Claude Code wrote all the code and 663 automated tests in TypeScript with the Co
 
 On 22 July 2026, three builds made from the chosen mockup all failed my check on my iPhone, although AI had reported that those positions already matched the mockup. On the third build, after I pointed to the two bottom buttons and the pause button at the top left, AI measured them and within minutes found that the two bottom buttons, as a group, sat 34 points too far to the right (81.7 of space to the left of 提示 (Hint), and only 13.3 to the right of 重新排一下 (Reshuffle)).
 
-To test whether AI can see a shift in position by eye, I designed an experiment: open a fresh conversation with no project files, give it only the mockup and the screenshot, and ask it to find the differences. I ran it once myself. The fresh conversation spotted differences in size and line thickness, and missed the shift of the button group. A conversation rechecking this for me then had three fresh agents run the same test with no hints at all, and none of the four runs caught the shift. After this, positions and sizes on screen were trusted only when a program had measured them, and visual checks became two fixed steps: first a fresh conversation with no project background only lists the differences it sees, then a program measures each item it reports as numbers.
+To test whether AI can see a shift in position by eye, I designed an experiment: open a fresh conversation with no project files, give it only the mockup and the screenshot, and ask it to find the differences. I ran it once myself. The fresh conversation spotted differences in size and line thickness, and missed the shift of the button group. A conversation rechecking this for me then had three fresh agents run the same test with no hints at all, and none of the four runs caught the shift. After this, positions and sizes on screen were trusted only when a program had measured them. On 28 July I ran a second test: I sent a fresh conversation an image showing the new build and the mockup side by side and said only 'spot the differences'. It reported five differences, and once each one was measured, two held up: the gaps between tiles were too faint, and the two bottom buttons were too big. From then on, visual checks became two fixed steps: first a fresh conversation with no project background only lists the differences it sees, then a program measures each item it reports as numbers.
 
 ## The name leaves out 连连看 (tile matching) so an individual developer could pass review
 
@@ -98,7 +98,7 @@ Claude Code 用 TypeScript 和 Cocos Creator 3.8 游戏引擎写了全部代码�
 
 2026 年 7 月 22 日，照选定样稿做的三版画面，在我的 iPhone 上都没过，而 AI 之前汇报这些位置已经照样稿改对了。第三版我点名底部两个按钮和左上角的暂停键以后，AI 才去量，几分钟就量出底部两个按钮整组往右偏了 34 个点（「提示」左边留白 81.7，「重新排一下」右边只剩 13.3）。
 
-为了测 AI 用眼睛能不能看出位置偏移，我设计了一个实验：开一个全新的、不给任何项目文件的对话，只给样稿和截图，让它自己找不同。我亲手做了一次，新对话看出了大小、粗细这类差别，没看出按钮整组偏右。后来替我复查的一场对话又开了三个全新的 Agent，一句提示都不给，各做了一遍，四次里没有一次看出偏右。这件事之后，画面上的位置和大小只认程序量出来的数，画面检查也固定分成两步：先请一个没有项目背景的新对话只做找不同，再把它报出来的每一条用程序量成数字。
+为了测 AI 用眼睛能不能看出位置偏移，我设计了一个实验：开一个全新的、不给任何项目文件的对话，只给样稿和截图，让它自己找不同。我亲手做了一次，新对话看出了大小、粗细这类差别，没看出按钮整组偏右。后来替我复查的一场对话又开了三个全新的 Agent，一句提示都不给，各做了一遍，四次里没有一次看出偏右。这件事之后，画面上的位置和大小只认程序量出来的数。7 月 28 日我又做了一个实验：把新一版画面和样稿左右并排的一张对照图发给一个全新的对话，只说「找不同」。它报出五处差别，逐条量过以后，格子之间的缝不明显、底部两个按钮偏大这两处成立。从那以后，画面检查固定分成两步：先请一个没有项目背景的新对话只做找不同，再把它报出来的每一条用程序量成数字。
 
 ## 名字里不带「连连看」，是为了过个人开发者的审核
 
